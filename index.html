@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="向鑫 — AI 产品经理。把大模型能力做成可衡量、可落地的产品。" />
+<meta name="description" content="向鑫 — AI 产品经理。6 年字节跳动今日头条产品经验，近 3 年专注大模型应用落地，主导两个 0 到 1 的 AI 项目。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
@@ -287,6 +287,109 @@
 
   .footer{ display:flex; justify-content:space-between; padding:36px 0 60px; color:var(--muted); font-size:13px; flex-wrap:wrap; gap:8px; }
 
+
+  /* ===================== VIZ COMPONENTS (v2) ===================== */
+  .band{ border-top:1px solid rgba(255,255,255,.08); }
+  .metrics{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:1px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .metric{ background:var(--void); padding:24px 22px; }
+  .metric b{
+    display:block;
+    font-size:clamp(28px,3.4vw,38px);
+    font-weight:200;
+    line-height:1.05;
+    letter-spacing:-.6px;
+    color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .metric span{ display:block; color:var(--muted); font-size:13px; line-height:1.55; margin-top:10px; }
+
+  .hero-stats{ padding:64px 0 0; }
+  .hero-stats .metrics{ border-left:0; border-right:0; }
+
+  /* --- 职业时间轴 --- */
+  .career{ margin-top:40px; }
+  .career-row{ display:flex; gap:6px; }
+  .career-row + .career-row{ margin-top:6px; }
+  .career-bar{
+    min-width:0; padding:16px 18px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:5px;
+  }
+  .career-bar.is-ai{ background:rgba(255,255,255,.055); border-color:rgba(255,255,255,.3); }
+  .career-bar b{ display:block; font-size:15px; font-weight:500; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .career-bar span{ display:block; color:var(--muted); font-size:12px; margin-top:6px; }
+  .career-chip{
+    min-width:0; padding:11px 14px;
+    border:1px dashed rgba(255,255,255,.16);
+    border-radius:5px;
+    color:var(--muted); font-size:13px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .career-scale{ display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-top:12px; letter-spacing:.06em; }
+
+  /* --- 前后对比条 --- */
+  .delta{ display:flex; flex-direction:column; gap:26px; margin-top:30px; }
+  .delta-title{ color:var(--ink); font-size:14px; margin:0 0 12px; }
+  .delta-row{ display:grid; grid-template-columns:64px 1fr 84px; gap:14px; align-items:center; color:var(--muted); font-size:12px; }
+  .delta-row + .delta-row{ margin-top:8px; }
+  .bar{ height:9px; background:rgba(255,255,255,.07); border-radius:2px; overflow:hidden; }
+  .bar i{ display:block; height:100%; background:rgba(255,255,255,.26); border-radius:2px; }
+  .delta-row.is-after .bar i{ background:var(--ink); }
+  .delta-row.is-after .delta-val{ color:var(--ink); }
+  .delta-val{ text-align:right; font-variant-numeric:tabular-nums; }
+
+  /* --- 图示 --- */
+  .diagram{
+    margin-top:34px;
+    border:1px solid rgba(255,255,255,.08);
+    padding:26px 22px 18px;
+    overflow-x:auto;
+  }
+  .diagram svg{ display:block; width:100%; min-width:660px; height:auto; }
+  .diagram figcaption{ color:var(--muted); font-size:12.5px; line-height:1.6; margin-top:16px; }
+
+  /* --- 项目块（改为单列 + 可展开） --- */
+  .project{ display:block; padding:44px 0; }
+  .project-head{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .project-period{ color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+  .project-summary{ max-width:760px; margin:0 0 30px; font-size:16px; line-height:1.8; }
+  .project-note{ display:flex; flex-direction:column; gap:9px; margin-top:26px; }
+  .project-note li{ color:var(--muted); font-size:15px; line-height:1.6; padding-left:18px; position:relative; }
+  .project-note li::before{ content:""; position:absolute; left:0; top:.65em; width:6px; height:1px; background:var(--muted); }
+  details.more{ margin-top:26px; border-top:1px solid rgba(255,255,255,.08); }
+  details.more > summary{
+    list-style:none; cursor:pointer; padding:16px 0 0;
+    color:var(--muted); font-size:13.5px; letter-spacing:.04em;
+    display:flex; align-items:center; gap:8px;
+  }
+  details.more > summary::-webkit-details-marker{ display:none; }
+  details.more > summary::after{ content:"+"; color:var(--muted); font-size:15px; }
+  details.more[open] > summary::after{ content:"−"; }
+  details.more > summary:hover{ color:var(--ink); }
+  details.more .project-note{ margin-top:16px; padding-bottom:4px; }
+
+  .mini-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); margin-top:6px; }
+  .mini{ background:var(--void); padding:24px 22px; }
+  .mini h4{ margin:0 0 10px; font-size:16px; font-weight:500; color:var(--ink); }
+  .mini p{ margin:0; color:var(--muted); font-size:14.5px; line-height:1.7; }
+
+  @media (max-aspect-ratio: 11/10){
+    .career-row{ flex-direction:column; }
+    .career-bar b{ white-space:normal; }
+    .career-chip{ white-space:normal; }
+    .career-scale{ display:none; }
+    .delta-row{ grid-template-columns:52px 1fr 68px; gap:10px; }
+    .mini-grid{ grid-template-columns:1fr; }
+    .project{ padding:32px 0; }
+    .diagram{ padding:18px 14px 14px; }
+  }
+
   /* ===================== PORTRAIT / MOBILE ===================== */
   @media (max-aspect-ratio: 11/10){
     :root{ --m: min(100vw / 430, 1.34px); --u: var(--m); }
@@ -400,7 +503,7 @@
       <a href="#contact">联系</a>
     </nav>
 
-    <a class="pill pill-nav" href="mailto:xiangliuyunai@qq.com"><span>发邮件</span></a>
+    <a class="pill pill-nav" href="mailto:xiangliuyun33@outlook.com"><span>发邮件</span></a>
 
     <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">
       <i></i><i></i>
@@ -418,7 +521,7 @@
         <li><a href="#contact">联系</a></li>
       </ul>
       <div class="menu-foot">
-        <a class="pill" href="mailto:xiangliuyunai@qq.com"><span>发邮件</span></a>
+        <a class="pill" href="mailto:xiangliuyun33@outlook.com"><span>发邮件</span></a>
         <a class="ghost-btn" href="#projects">查看代表项目</a>
       </div>
     </div>
@@ -430,45 +533,54 @@
       <span>做成可衡量的产品</span>
     </h1>
     <p class="sub">
-      <span>向鑫 · AI 产品经理，专注企业级 AI 应用与 Agent 工作流。</span>
-      <span>从场景拆解到线上指标，推动 Demo 走向可运营的产品闭环。</span>
+      <span>向鑫 · AI 产品经理，6 年字节跳动今日头条产品经验。</span>
+      <span>先建评测标尺，再谈优化：把模糊诉求收敛为可验证的落地场景。</span>
     </p>
     <div class="actions">
-      <a class="pill pill-cta" href="mailto:xiangliuyunai@qq.com"><span>联系我</span></a>
+      <a class="pill pill-cta" href="mailto:xiangliuyun33@outlook.com"><span>联系我</span></a>
       <a class="ghost" href="#projects">查看代表项目</a>
     </div>
 
     <div class="logos" aria-label="核心方向">
       <div class="lg lg1">
         <svg viewBox="0 0 30 31" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="15" cy="15.5" r="13" stroke="currentColor" stroke-width="2"/><circle cx="19.5" cy="10.5" r="5.1" fill="#050505"/></svg>
-        <span>企业级 AI 应用</span>
+        <span>大模型应用落地</span>
       </div>
       <div class="lg lg2">
         <svg viewBox="0 0 25 30" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><rect x="0" y="0" width="4" height="30"/><path d="M12.5 2a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 4a7 7 0 1 1 0 14V6Z"/></svg>
-        <span>Agent 工作流<i class="dot"></i></span>
+        <span>评测体系与数据闭环<i class="dot"></i></span>
       </div>
       <div class="lg lg3">
         <svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" fill="none"><circle cx="14" cy="14" r="12.35" stroke="currentColor" stroke-width="3.1"/><path d="M6 18c3-6 9-9 16-6" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/></svg>
-        <span>产品评测与增长</span>
+        <span>研发效能提效</span>
       </div>
       <div class="lg lg4">
         <svg viewBox="0 0 28 25.5" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M0 20c5-10 10-14 14-14s9 4 14 14c-6 3-22 3-28 0Z"/></svg>
-        <span>RAG · 知识库</span>
+        <span>RAG · 私域知识库</span>
       </div>
     </div>
   </main>
 </div>
 
 <main class="content">
+  <section class="site hero-stats">
+    <div class="metrics">
+      <div class="metric"><b>6 年</b><span>产品经验，全程字节跳动今日头条</span></div>
+      <div class="metric"><b>2 个</b><span>独立主导的 0 → 1 AI 项目</span></div>
+      <div class="metric"><b>50 人</b><span>推广至 5 个测试团队</span></div>
+      <div class="metric"><b>60%</b><span>业务线测试人力覆盖</span></div>
+    </div>
+  </section>
+
   <section class="site section" id="about">
     <span class="section-label">About</span>
     <h2 class="section-title">我关注的不是模型本身有多强，而是它能不能稳定地解决真实工作流里的问题。</h2>
     <div class="about-grid">
-      <p class="about-body">过去 5 年，我在 ToB 与消费级产品之间切换，做过智能客服、知识问答、写作助手与内部效率工具。习惯和算法、工程、设计一起把模糊需求翻译成可交付的产品定义：场景边界、交互路径、评测集、上线门槛与迭代节奏。</p>
+      <p class="about-body">近 3 年专注大模型应用落地，独立主导两个从 0 到 1 的 AI 项目并完成试点验证与推广。擅长把「用 AI 提效」这类模糊诉求收敛为可验证的具体场景——做 AI 需求时习惯先建评测标尺、再谈优化，评测集、验收阈值与效果验证方法均由我定义，而非凭主观感受判断迭代效果。理解模型能力边界，能针对生成结果的不确定性设计置信度分档、规则兜底与降级策略，并通过人工反馈回流形成数据闭环；可用 AI 编程工具独立完成原型验证。</p>
       <ul class="about-focus">
-        <li>企业级 AI 应用 <span>01</span></li>
-        <li>Agent 工作流 <span>02</span></li>
-        <li>产品评测与增长 <span>03</span></li>
+        <li>大模型应用落地 <span>01</span></li>
+        <li>评测体系与数据闭环 <span>02</span></li>
+        <li>研发效能提效 <span>03</span></li>
       </ul>
     </div>
   </section>
@@ -476,55 +588,58 @@
   <section class="site section" id="experience">
     <span class="section-label">Experience</span>
     <h2 class="section-title">工作经历</h2>
-    <p class="section-lead">从内容与效率产品，走到企业级 AI 应用落地；始终围绕「可用性、可控性、可衡量」做决策。</p>
-    <div class="timeline">
+    <p class="section-lead">6 年全程在字节跳动今日头条，从内容消费体验走到研发效能方向的 AI 应用落地。</p>
+
+    <div class="career" aria-label="职业时间轴">
+      <div class="career-row">
+        <div class="career-bar" style="flex:41">
+          <b>产品经理 · 内容消费</b>
+          <span>2020.07 — 2023.11</span>
+        </div>
+        <div class="career-bar is-ai" style="flex:32">
+          <b>AI 产品经理 · 研发效能</b>
+          <span>2023.12 — 2026.07</span>
+        </div>
+      </div>
+      <div class="career-row">
+        <div class="career-chip" style="flex:41">内容消费体验优化</div>
+        <div class="career-chip" style="flex:17">用例盲区雷达</div>
+        <div class="career-chip" style="flex:15">智测用例引擎</div>
+      </div>
+      <div class="career-scale"><span>2020.07</span><span>2026.07</span></div>
+    </div>
+
+    <div class="timeline" style="margin-top:44px">
       <article class="job">
-        <div class="job-period">2023.06 — 至今</div>
+        <div class="job-period">2023.12 — 2026.07</div>
         <div>
           <div class="job-header">
             <div>
-              <h3 class="job-role">高级 AI 产品经理</h3>
-              <div class="job-company">星尘智能</div>
+              <h3 class="job-role">AI 产品经理</h3>
+              <div class="job-company">字节跳动 · 今日头条</div>
             </div>
-            <div class="job-location">上海</div>
+            <div class="job-location">深圳</div>
           </div>
           <ul class="job-list">
-            <li>负责企业知识助手与多 Agent 协作平台，覆盖销售、客服、研发三个核心场景</li>
-            <li>搭建「场景 — 评测集 — 线上指标」闭环，核心任务完成率从 62% 提升至 84%</li>
-            <li>推动 Prompt / Workflow / Tool Calling 产品化，将交付周期从 3 周缩短到 5 天</li>
+            <li>负责研发效能方向的 AI 应用落地，独立主导两个 0 → 1 项目，均完成场景论证 → 评测验证 → 试点 → 推广全流程</li>
+            <li>评测集、验收阈值与效果验证方法均由我定义，作为灰度放量的硬性门槛</li>
+            <li>拉齐算法、工程、测试、安全四方推进，立项阶段完成数据权限分级</li>
           </ul>
         </div>
       </article>
       <article class="job">
-        <div class="job-period">2021.03 — 2023.05</div>
-        <div>
-          <div class="job-header">
-            <div>
-              <h3 class="job-role">产品经理（智能助理方向）</h3>
-              <div class="job-company">云启科技</div>
-            </div>
-            <div class="job-location">北京</div>
-          </div>
-          <ul class="job-list">
-            <li>主导 B 端智能客服从规则引擎迁移到 LLM 方案，人工介入率下降 31%</li>
-            <li>设计人工复核与 escalation 机制，平衡自动化率与客诉风险</li>
-            <li>协同数据团队建立对话质量看板，支撑周级迭代</li>
-          </ul>
-        </div>
-      </article>
-      <article class="job">
-        <div class="job-period">2019.07 — 2021.02</div>
+        <div class="job-period">2020.07 — 2023.11</div>
         <div>
           <div class="job-header">
             <div>
               <h3 class="job-role">产品经理</h3>
-              <div class="job-company">舟行互联</div>
+              <div class="job-company">字节跳动 · 今日头条</div>
             </div>
-            <div class="job-location">杭州</div>
+            <div class="job-location">深圳</div>
           </div>
           <ul class="job-list">
-            <li>负责内容推荐与创作工具，完成从 0 到 1 的创作者侧功能矩阵</li>
-            <li>通过实验体系验证功能价值，核心留存提升 9pct</li>
+            <li>负责内容消费方向，主导音视频播放器与轻互动场景的功能迭代与体验优化</li>
+            <li>把音频从图文附属功能做成独立消费场景，并牵头播放质量指标定义与看板建设</li>
           </ul>
         </div>
       </article>
@@ -534,43 +649,218 @@
   <section class="site section" id="projects">
     <span class="section-label">Projects</span>
     <h2 class="section-title">代表项目</h2>
-    <p class="section-lead">选了三个最能说明我做事方式的项目：知识问答、Agent 工作流、面向岗位的 Copilot。</p>
+    <p class="section-lead">两个 0 → 1 的 AI 项目，一个内容消费侧的体验优化，以及个人独立开发的实践。</p>
+
     <div class="project-list">
+      <!-- 项目一 -->
       <article class="project">
-        <div>
-          <span class="project-tag">RAG · 企业知识</span>
-          <h3 class="project-name">星尘知识助手</h3>
-          <p class="project-summary">面向销售与客服的企业知识问答产品。支持多源文档入库、引用溯源、权限隔离与人工纠错回流。</p>
+        <div class="project-head">
+          <div>
+            <span class="project-tag">LLM · RAG · 研发效能</span>
+            <h3 class="project-name">智测用例引擎 —— AI 测试用例生成平台</h3>
+          </div>
+          <div class="project-period">2025.05 — 2026.07 · 项目负责人</div>
         </div>
-        <ul class="project-outcomes">
-          <li>周活文档问答 12万+</li>
-          <li>答案可溯源率 93%</li>
-          <li>平均响应 &lt; 2.1s</li>
+        <p class="project-summary">把大模型接进用例设计环节，面向约 80 人的测试团队落地「需求文档 → 功能用例」「Swagger → 接口用例」两条链路。先建评测标尺再谈优化：五维评分标准 + 300+ 条黄金评测集，达标才放量。能力嵌进测试同学原有平台而非新造工具，结果按置信度分档，人工修改的 diff 结构化回流，成为版本迭代的主要输入。</p>
+
+        <div class="metrics">
+          <div class="metric"><b>-30%+</b><span>用例设计人均投入工时</span></div>
+          <div class="metric"><b>~80%</b><span>综合采纳率，零修改直采近 50%</span></div>
+          <div class="metric"><b>-1/3</b><span>需求到用例的交付周期</span></div>
+          <div class="metric"><b>1.5 人</b><span>试点范围内释放的人力</span></div>
+        </div>
+
+        <div class="delta">
+          <div>
+            <p class="delta-title">评测集得分（百分制）· 两轮归因迭代后</p>
+            <div class="delta-row"><span>首版</span><div class="bar"><i style="width:60%"></i></div><span class="delta-val">60 分左右</span></div>
+            <div class="delta-row is-after"><span>迭代后</span><div class="bar"><i style="width:80%"></i></div><span class="delta-val">80 分以上</span></div>
+          </div>
+          <div>
+            <p class="delta-title">需求点覆盖度</p>
+            <div class="delta-row"><span>纯人工</span><div class="bar"><i style="width:82%"></i></div><span class="delta-val">80% 出头</span></div>
+            <div class="delta-row is-after"><span>接入后</span><div class="bar"><i style="width:90%"></i></div><span class="delta-val">90% 左右</span></div>
+          </div>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 880 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="智测用例引擎链路图">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b8a8a"/>
+    </marker>
+  </defs>
+  <g font-family="Manrope, system-ui, sans-serif">
+    <!-- 主链路 -->
+    <rect x="1" y="52" width="176" height="62" rx="5" fill="none" stroke="#3a3a3a"/>
+    <text x="89" y="78" fill="#fafafa" font-size="14" text-anchor="middle">需求文档 / Swagger</text>
+    <text x="89" y="97" fill="#a7a6a6" font-size="12" text-anchor="middle">输入</text>
+
+    <rect x="233" y="52" width="176" height="62" rx="5" fill="rgba(255,255,255,.05)" stroke="#6a6a6a"/>
+    <text x="321" y="78" fill="#fafafa" font-size="14" text-anchor="middle">用例生成</text>
+    <text x="321" y="97" fill="#a7a6a6" font-size="12" text-anchor="middle">功能链路 / 接口链路</text>
+
+    <rect x="465" y="52" width="176" height="62" rx="5" fill="none" stroke="#3a3a3a"/>
+    <text x="553" y="72" fill="#fafafa" font-size="14" text-anchor="middle">置信度分档</text>
+    <text x="553" y="91" fill="#a7a6a6" font-size="11.5" text-anchor="middle">字段/必填/枚举走规则校验</text>
+    <text x="553" y="106" fill="#a7a6a6" font-size="11.5" text-anchor="middle">解析失败 → 用例骨架降级</text>
+
+    <rect x="697" y="52" width="176" height="62" rx="5" fill="none" stroke="#3a3a3a"/>
+    <text x="785" y="78" fill="#fafafa" font-size="14" text-anchor="middle">评审逐条处置</text>
+    <text x="785" y="97" fill="#a7a6a6" font-size="12" text-anchor="middle">采纳 / 修改 / 丢弃</text>
+
+    <line x1="179" y1="83" x2="227" y2="83" stroke="#8b8a8a" stroke-width="1" marker-end="url(#ar)"/>
+    <line x1="411" y1="83" x2="459" y2="83" stroke="#8b8a8a" stroke-width="1" marker-end="url(#ar)"/>
+    <line x1="643" y1="83" x2="691" y2="83" stroke="#8b8a8a" stroke-width="1" marker-end="url(#ar)"/>
+
+    <!-- 知识库 -->
+    <rect x="233" y="1" width="176" height="34" rx="5" fill="none" stroke="#3a3a3a" stroke-dasharray="4 4"/>
+    <text x="321" y="23" fill="#a7a6a6" font-size="12.5" text-anchor="middle">RAG 私域知识库</text>
+    <line x1="321" y1="37" x2="321" y2="48" stroke="#8b8a8a" stroke-width="1" marker-end="url(#ar)"/>
+    <text x="425" y="24" fill="#6f6e6e" font-size="11">粒度 · 命名规范 · 必测项 · 参数边界</text>
+
+    <!-- 回流 -->
+    <path d="M785 118 L785 158 L321 158 L321 122" fill="none" stroke="#8b8a8a" stroke-width="1" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    <text x="553" y="150" fill="#a7a6a6" font-size="12" text-anchor="middle">人工修改 diff 结构化回流 → 版本迭代的主要输入</text>
+
+    <!-- 评测闸门 -->
+    <line x1="1" y1="196" x2="873" y2="196" stroke="#2a2a2a"/>
+    <text x="1" y="222" fill="#fafafa" font-size="13">评测标尺先行</text>
+    <text x="1" y="243" fill="#a7a6a6" font-size="12">五维评分（覆盖度 · 粒度一致性 · 可执行性 · 冗余控制 · 格式合规） · 300+ 条黄金评测集 · 达标才放量</text>
+  </g>
+</svg>
+          <figcaption>可规则校验的字段类型、必填项、枚举值不交给模型判断；解析失败降级为「用例骨架 + 手工补充提示」。线上缺陷数与对照组持平——提效未以质量为代价。</figcaption>
+        </figure>
+
+        <details class="more">
+          <summary>展开看关键决策</summary>
+          <ul class="project-note">
+            <li><strong>场景收敛</strong>：拆解测试工时结构后选定用例设计环节（占总工时约 1/4、结果可当天验证、有历史用例可沉淀），评估并放弃自动化脚本生成、缺陷根因定位等候选场景，明确一期「不做清单」。</li>
+            <li><strong>技术选型</strong>：把用例粒度、命名规范、必测项规则沉淀为 RAG 知识库；论证后放弃微调路线——样本量与需求变化频率不支撑其投入产出比。</li>
+            <li><strong>效果归因</strong>：首版未达标后，对被丢弃 / 大幅修改的用例做全量归因分类，分链路调整提示词策略与示例集。</li>
+            <li><strong>推广节奏</strong>：2 团队 10 周试点数据达标后，分两批推广至 5 个团队约 50 人。</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 项目二 -->
+      <article class="project">
+        <div class="project-head">
+          <div>
+            <span class="project-tag">检索 · 评测方法 · 评审提质</span>
+            <h3 class="project-name">用例盲区雷达 —— 基于历史缺陷的用例评审辅助</h3>
+          </div>
+          <div class="project-period">2023.12 — 2025.04 · 独立负责</div>
+        </div>
+        <p class="project-summary">把历史真实缺陷当成考题，去检验现有用例集里评审阶段难以发现的覆盖盲区。一期只做盲区识别与语义冗余检测，主动放弃用例自动改写——判断权留给人，且改写结果无法验证。每条盲区强制携带来源缺陷编号与发现阶段，只给补充方向、不代写用例。</p>
+
+        <div class="metrics">
+          <div class="metric"><b>+40%</b><span>评审后新增用例条数，其中 1/3 来自 AI 提示</span></div>
+          <div class="metric"><b>~60%</b><span>回溯测试集上的盲区提前识别率</span></div>
+          <div class="metric"><b>~45%</b><span>20+ 场真实评审的建议采纳率</span></div>
+          <div class="metric"><b>70%+</b><span>试点团队周活</span></div>
+        </div>
+
+        <div class="delta">
+          <div>
+            <p class="delta-title">单场评审的产出（耗时基本持平）</p>
+            <div class="delta-row"><span>接入前</span><div class="bar"><i style="width:71%"></i></div><span class="delta-val">基线</span></div>
+            <div class="delta-row is-after"><span>接入后</span><div class="bar"><i style="width:100%"></i></div><span class="delta-val">+40%</span></div>
+          </div>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="回溯验证方法示意图">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b8a8a"/>
+    </marker>
+  </defs>
+  <g font-family="Manrope, system-ui, sans-serif">
+    <!-- 时间轴 -->
+    <line x1="1" y1="70" x2="873" y2="70" stroke="#3a3a3a"/>
+    <line x1="437" y1="44" x2="437" y2="200" stroke="#fafafa" stroke-width="1.2"/>
+    <text x="437" y="34" fill="#fafafa" font-size="13" text-anchor="middle">时间切片 T</text>
+    <circle cx="437" cy="70" r="4" fill="#fafafa"/>
+    <text x="1" y="60" fill="#6f6e6e" font-size="11.5">过去</text>
+    <text x="873" y="60" fill="#6f6e6e" font-size="11.5" text-anchor="end">现在</text>
+
+    <!-- 左：还原用例集 -->
+    <rect x="1" y="92" width="404" height="66" rx="5" fill="none" stroke="#3a3a3a"/>
+    <text x="20" y="118" fill="#fafafa" font-size="14">还原 T 时刻的用例集</text>
+    <text x="20" y="139" fill="#a7a6a6" font-size="12">按创建时间过滤，杜绝数据泄漏</text>
+
+    <!-- 右：逃逸缺陷 -->
+    <rect x="469" y="92" width="404" height="66" rx="5" fill="rgba(255,255,255,.05)" stroke="#6a6a6a"/>
+    <text x="488" y="118" fill="#fafafa" font-size="14">T 之后真实逃逸缺陷（当考题）</text>
+    <text x="488" y="139" fill="#a7a6a6" font-size="12">屏蔽根因防「开卷」 · 500+ 条筛出 400+ 条有效样本</text>
+
+    <!-- 判定 -->
+    <path d="M469 190 L405 190" fill="none" stroke="#8b8a8a" stroke-width="1" marker-end="url(#ar2)"/>
+    <text x="437" y="216" fill="#a7a6a6" font-size="12.5" text-anchor="middle">遍历缺陷检索用例 · 规则精确匹配缩范围 → 混合召回精排 Top-5 → 模型回答封闭是非题</text>
+    <text x="437" y="240" fill="#6f6e6e" font-size="11.5" text-anchor="middle">剔除并发时序、机型等本就无法覆盖的样本；每条盲区强制携带来源缺陷编号</text>
+  </g>
+</svg>
+          <figcaption>确定必须「遍历缺陷检索用例」而非反向——以用例为起点只能看到已存在的用例，看不见缺失的部分。这套「时间切片 + 防泄漏 + 剔除不可覆盖样本」的回溯验证方法，后来沉淀为团队资产被复用。</figcaption>
+        </figure>
+
+        <details class="more">
+          <summary>展开看关键决策</summary>
+          <ul class="project-note">
+            <li><strong>缺陷知识库</strong>：缺陷抽象为「前置条件 / 操作路径 / 触发因素 / 异常表现」四元组，只取现象与复现步骤；滚动窗口长度由盲区采纳率数据反推确定为 12–18 个月。</li>
+            <li><strong>路线排除</strong>：排除代码覆盖率路线——它无法反映设计层盲区，且依赖团队不具备的探针基建。</li>
+            <li><strong>误报收敛</strong>：首版误报率过高，经全量归因与三轮迭代后收敛至约 20%；用户处置动作（要补 / 已知不测 / 误报）回流优化模型。</li>
+            <li><strong>定位调整</strong>：耗时没降但产出变多，据此把项目对内定位由「评审提效」主动改为「评审提质」——采纳率约 45%，为同期人工基线（60%）的约 3/4。</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 项目三 -->
+      <article class="project">
+        <div class="project-head">
+          <div>
+            <span class="project-tag">内容消费 · 播放器 · 轻互动</span>
+            <h3 class="project-name">今日头条内容消费体验优化</h3>
+          </div>
+          <div class="project-period">2020.07 — 2023.11 · 产品经理</div>
+        </div>
+        <p class="project-summary">头条从图文向多形态内容消费转型期，负责音视频播放器迭代与轻互动场景建设，目标是在不损害内容分发效率的前提下提升消费时长与留存。</p>
+        <ul class="project-note">
+          <li><strong>音频播放器</strong>：主导「听新闻」场景，落地后台播放、锁屏控制、自动连播、倍速与断点续听，并针对通勤场景把单篇播放升级为个性化播放列表——把音频从图文附属功能做成独立消费场景。</li>
+          <li><strong>视频播放器</strong>：推进手势快进、清晰度自适应、小窗播放等交互统一，牵头首帧加载（秒开率）与卡顿优化的产品侧指标定义，建立播放质量看板。</li>
+          <li><strong>轻互动与小游戏</strong>：设计「任务 + 激励」机制承接低活跃用户，通过 A/B 实验平衡互动渗透与信息流核心分发指标。</li>
+          <li><strong>沉淀</strong>：播放器交互规范与播放质量度量口径被后续多个内容形态复用。</li>
         </ul>
       </article>
+
+      <!-- 项目四 -->
       <article class="project">
-        <div>
-          <span class="project-tag">Multi-Agent · 工作流</span>
-          <h3 class="project-name">Agent 协作台</h3>
-          <p class="project-summary">把「调研 — 撰写 — 审核 — 分发」拆成可编排的 Agent 流水线，供内部运营与解决方案团队使用。</p>
+        <div class="project-head">
+          <div>
+            <span class="project-tag">个人项目 · Web Coding & 自媒体</span>
+            <h3 class="project-name">独立开发实践与 AI 知识科普</h3>
+          </div>
+          <div class="project-period">持续进行中</div>
         </div>
-        <ul class="project-outcomes">
-          <li>单次方案产出耗时 -46%</li>
-          <li>工具调用成功率 97%</li>
-          <li>已接入 8 个内部系统</li>
-        </ul>
-      </article>
-      <article class="project">
-        <div>
-          <span class="project-tag">Copilot · 效率工具</span>
-          <h3 class="project-name">PM Copilot</h3>
-          <p class="project-summary">为产品经理设计的需求澄清与 PRD 草稿助手，强调结构化提问、竞品摘要与验收标准生成。</p>
+        <p class="project-summary">利用 AI 编程工具从 0 到 1 独立完成需求定义、原型设计与开发落地；同时在抖音独立运营 AI 知识科普账号，长期贴近 C 端用户对 AI 的真实认知与使用痛点。</p>
+        <div class="mini-grid">
+          <div class="mini">
+            <h4>短视频口播稿与封面生成工具</h4>
+            <p>输入选题即产出结构化口播稿（钩子 / 正文 / 引导）与封面图。核心是提示词工程与模板体系——把优质脚本拆解为可复用结构，约束输出格式，解决内容发散、风格不稳定的问题。</p>
+          </div>
+          <div class="mini">
+            <h4>AI 决策助手（正反方论证）</h4>
+            <p>输入待决策问题，以正反方对抗形式输出「做与不做」的理由清单、关键变量与倾向性建议。核心是把模型的含糊建议重构为可审阅的决策框架，让用户逐条判断、保留最终决策权。</p>
+          </div>
+          <div class="mini">
+            <h4>抖音 · AI 知识科普</h4>
+            <p>独立负责选题、脚本、剪辑与数据复盘全流程，持续输出 AI 工具实测与认知科普内容。</p>
+          </div>
+          <div class="mini">
+            <h4>复盘闭环</h4>
+            <p>建立「选题 → 完播率 / 互动率 → 迭代」的复盘习惯，沉淀可复用的选题与脚本方法论，反哺产品侧的需求理解与价值传达。</p>
+          </div>
         </div>
-        <ul class="project-outcomes">
-          <li>试点团队周节省约 6h</li>
-          <li>PRD 初稿采用率 58%</li>
-          <li>已开源提示词模板库</li>
-        </ul>
       </article>
     </div>
   </section>
@@ -582,31 +872,31 @@
       <div class="skill-group">
         <h3>产品</h3>
         <ul>
-          <li>AI 产品策略</li>
+          <li>模糊诉求 → 可验证场景</li>
           <li>需求定义与 PRD</li>
-          <li>用户研究</li>
-          <li>路线图与优先级</li>
+          <li>不做清单与验收指标</li>
+          <li>试点设计与推广落地</li>
           <li>A/B 与实验设计</li>
         </ul>
       </div>
       <div class="skill-group">
         <h3>AI 专长</h3>
         <ul>
-          <li>LLM 应用设计</li>
-          <li>RAG 与知识库</li>
-          <li>Agent / Tool Use</li>
-          <li>评测集与红队</li>
-          <li>Prompt / Workflow</li>
+          <li>评测集与评分标准设计</li>
+          <li>RAG 与私域知识库</li>
+          <li>置信度分档与规则兜底</li>
+          <li>人工反馈回流与数据闭环</li>
+          <li>提示词工程与效果归因</li>
         </ul>
       </div>
       <div class="skill-group">
         <h3>协作</h3>
         <ul>
-          <li>跨职能协作</li>
+          <li>算法 / 工程 / 业务跨团队推进</li>
+          <li>数据权限与安全合规对齐</li>
           <li>数据指标拆解</li>
-          <li>设计走查</li>
           <li>技术可行性评估</li>
-          <li>客户共创</li>
+          <li>AI 编程实现原型验证</li>
         </ul>
       </div>
     </div>
@@ -618,17 +908,10 @@
     <div class="edu-list">
       <div class="edu-item">
         <div>
-          <h3 class="edu-school">华东理工大学</h3>
-          <p class="edu-degree">硕士 · 人机交互 / 信息管理</p>
+          <h3 class="edu-school">深圳大学</h3>
+          <p class="edu-degree">本科</p>
         </div>
-        <div class="edu-period">2017 — 2019</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <h3 class="edu-school">南京大学</h3>
-          <p class="edu-degree">学士 · 信息管理与信息系统</p>
-        </div>
-        <div class="edu-period">2013 — 2017</div>
+        <div class="edu-period"></div>
       </div>
     </div>
   </section>
@@ -639,11 +922,12 @@
       <div>
         <h2 class="contact-title">如果你在找一位能把 AI 做成产品的 PM，聊聊吧。</h2>
         <p class="contact-text">目前开放全职机会。也欢迎创业团队、AI 应用方向的合作交流。</p>
-        <a class="pill btn-mail" href="mailto:xiangliuyunai@qq.com"><span>发送邮件</span></a>
+        <a class="pill btn-mail" href="mailto:xiangliuyun33@outlook.com"><span>发送邮件</span></a>
       </div>
       <div class="contact-links">
-        <a href="mailto:xiangliuyunai@qq.com">邮箱<span>xiangliuyunai@qq.com</span></a>
+        <a href="mailto:xiangliuyun33@outlook.com">邮箱<span>xiangliuyun33@outlook.com</span></a>
         <a href="tel:+8617328383007">电话<span>+86 173-2838-3007</span></a>
+        <a href="https://www.xiangliuyun.com">个人网站<span>www.xiangliuyun.com</span></a>
         <a href="#top">地点<span>深圳 / 可远程</span></a>
       </div>
     </div>
